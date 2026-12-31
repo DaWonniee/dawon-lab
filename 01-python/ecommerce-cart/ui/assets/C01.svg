@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="340" viewBox="0 0 400 340" role="img" aria-label="검정 스포츠 손목 압박 보호대">
+<title>검정 스포츠 손목 압박 보호대</title>
+<defs>
+<linearGradient id="bg" x2="80%" y2="100%"><stop offset="0.000" stop-color="#f3f5f9"/><stop offset="1.000" stop-color="#e3e7ed"/></linearGradient>
+<radialGradient id="shadow"><stop offset="0.000" stop-color="#202734" stop-opacity="0.28"/><stop offset="0.333" stop-color="#283346" stop-opacity="0.18"/><stop offset="0.667" stop-color="#38445c" stop-opacity="0.06"/><stop offset="1.000" stop-color="#22334a" stop-opacity="0"/></radialGradient>
+<linearGradient id="cuff" x2="100%" y2="0%"><stop offset="0.000" stop-color="#1f232c"/><stop offset="0.167" stop-color="#363f4b"/><stop offset="0.333" stop-color="#4d5764"/><stop offset="0.500" stop-color="#39414e"/><stop offset="0.667" stop-color="#242c36"/><stop offset="0.833" stop-color="#10151c"/><stop offset="1.000" stop-color="#161b21"/></linearGradient>
+<linearGradient id="inner" x2="0%" y2="100%"><stop offset="0.000" stop-color="#171c24"/><stop offset="0.500" stop-color="#010308"/><stop offset="1.000" stop-color="#0e151f"/></linearGradient>
+<linearGradient id="strap" x2="100%" y2="0%"><stop offset="0.000" stop-color="#111822"/><stop offset="0.250" stop-color="#2c3543"/><stop offset="0.500" stop-color="#343c48"/><stop offset="0.750" stop-color="#222636"/><stop offset="1.000" stop-color="#141821"/></linearGradient>
+<linearGradient id="tab" x2="45%" y2="90%"><stop offset="0.000" stop-color="#242935"/><stop offset="0.500" stop-color="#2b3341"/><stop offset="1.000" stop-color="#171d26"/></linearGradient>
+<pattern id="mesh" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 0l2 2 2-2M0 2l2 2 2-2" stroke="white" stroke-opacity=".16" stroke-width=".6" fill="none"/></pattern>
+<path id="cuffShape" d="M-83 0Q-81-21 0-21T83 0L78 181C76 211-76 211-78 181Z"/>
+<path id="strapShape" d="M-85 29Q-31 60 80 56L89 122Q27 142-84 105Z"/>
+</defs>
+<rect width="400" height="340" fill="url(#bg)"/>
+
+<ellipse cx="211" cy="290" rx="116" ry="21" fill="url(#shadow)" opacity="0.69"/>
+<ellipse cx="191" cy="284" rx="86" ry="17" fill="url(#shadow)" opacity="0.9"/>
+<g transform="translate(227 108) scale(.84) rotate(18)">
+<use xlink:href="#cuffShape" fill="url(#cuff)"/>
+<use xlink:href="#cuffShape" fill="url(#mesh)"/>
+<path d="M-76 179C-72 205 72 205 76 179M-78 172C-72 198 72 198 78 172" fill="none" stroke="#080e16" stroke-width="3" opacity=".78"/>
+<path d="M-75 174C-72 201 72 201 75 174" stroke="#656e79" stroke-dasharray="3 3" fill="none"/>
+<ellipse cy="-1" rx="82" ry="23" fill="#131721"/>
+<ellipse cy="-2" rx="76" ry="20" fill="url(#inner)" stroke="#414754" stroke-width="5"/>
+<path d="M-79 7Q-62 34 66 20" stroke="#171b23" fill="none" stroke-width="3"/>
+<path d="M-42-15C-58-89 4-84 15-23" stroke="#232834" stroke-width="17" fill="none"/>
+<path d="M-48-20C-61-85 5-92 18-28" stroke="#535a65" stroke-width="3" fill="none"/>
+<path d="M-78 51Q12 75 78 69V150Q-28 147-78 116Z" fill="#060c13" opacity=".66"/>
+<use xlink:href="#strapShape" fill="url(#strap)"/>
+<use xlink:href="#strapShape" fill="url(#mesh)" opacity=".66"/>
+<path d="M-84 36Q-30 65 79 64M-84 98Q13 132 77 118" stroke="#151922" stroke-width="5" fill="none"/>
+<path d="M-84 36Q-30 65 79 64M-84 98Q13 132 77 118" stroke="#636973" stroke-width="1.2" stroke-dasharray="2 3" fill="none"/>
+<path d="M86 50L86 125L20 141Q3 145-5 133L-16 88Q-17 71 0 69Z" fill="#090e17"/>
+<path d="M85 47L87 119L18 135Q4 140-2 126L-14 83Q-15 69-1 66Z" fill="url(#tab)" stroke="#424a59" stroke-width="1.5"/>
+<path d="M80 55L80 113L15 128Q8 130 5 123L-7 82Q-7 74 0 73Z" fill="none" stroke="#66707f" stroke-width="1.2" stroke-dasharray="2 3"/>
+<g transform="translate(36 87) rotate(-13)">
+<path d="M-24 4h10l4-8 7 15L2 2h17" stroke="#bcd1ee" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<path d="M-21 21h35" stroke="#6b9fea" stroke-width="2"/>
+</g>
+<path d="M-66 14L-64 28M-67 119L-66 173" stroke="#5d6571" opacity=".65" stroke-width="3" stroke-dasharray="2 2"/>
+</g>
+</svg>

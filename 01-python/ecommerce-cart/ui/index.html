@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장바구니 | 모아마켓</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#12213b;--dim:#53627a;--soft:#f4f6fa;--line:#e2e7f0;--blue:#1556dc;
+  --tint:#edf3ff;--green:#08755d;--alert:#a9421a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f9fc;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.018em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{cursor:default;color:#8a97aa}
+button:not(:disabled):hover,a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #749dff;outline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,strong,b{font-weight:720}
+h1,h2{letter-spacing:-.045em}
+h1{font-size:30px}h2{font-size:21px}h3{font-size:16px}
+[hidden]{display:none!important}
+.icon{width:20px;height:20px;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.symbols,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.shell{width:min(1170px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.flex,.pair,.badge,.brand,.top,.inputs,.tabs,.offer,.qty,.link{display:flex;align-items:center}
+nav,.pair,.top{justify-content:space-between;gap:12px}
+nav{min-height:72px}
+.flex{gap:12px}
+.brand{gap:8px;font-size:24px;font-weight:850;letter-spacing:-.055em;color:#10254b}
+.brand svg{width:35px;height:39px}
+.badge{padding:4px 9px;border-radius:6px;background:var(--soft);color:var(--dim);font-weight:650;font-size:12px}
+.link{gap:6px;font-size:14px;font-weight:600;color:var(--dim)}
+nav .flex:last-child{gap:24px}
+nav .link .icon{width:17px}
+.top{margin:29px 0 19px}
+.top h1 span{color:var(--blue);margin-left:5px;font-size:.82em}
+.inputs{gap:10px;font-size:14px;color:var(--dim)}
+.tabs{border-radius:10px;background:#e9edf4;padding:3px;gap:2px}
+.tabs button{min-width:81px;min-height:34px;padding:3px 12px;border-radius:8px}
+.tabs button[aria-pressed=true]{color:var(--blue);background:white;font-weight:730;box-shadow:0 1px 4px #29365416}
+#warning{padding:12px 16px;color:#913d1d;background:#fff0e6;border-radius:12px;margin:16px 0}
+#warning button{font-weight:700;margin-left:12px;text-decoration:underline}
+#loading{padding:50px 0;color:var(--dim)}
+#work[aria-busy=true]{cursor:progress}
+#work[aria-busy=true] button{pointer-events:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,31%);gap:23px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:17px;background:white;box-shadow:0 3px 8px #29395703;overflow:hidden}
+.presets{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.presets button{font-size:13px;min-height:35px;color:var(--dim);font-weight:620;padding:5px 13px;border-radius:20px;background:white;border:1px solid #d8deea}
+.presets button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.presets button:last-child{margin-left:auto;border:0;background:none;padding:6px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.store+.store{margin-top:15px}
+.store-head{padding:15px 21px;border-bottom:1px solid var(--line);gap:12px}
+.store-head h2{font-size:17px;display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+.store-head p{font-size:13px;color:var(--dim);text-align:right}
+.store-head .icon{width:19px}
+.lines{padding:0 21px}
+.item{display:grid;grid-template-columns:76px minmax(0,1fr) auto minmax(97px,auto) 24px;align-items:center;gap:16px;padding:13px 0}
+.item+.item{border-top:1px solid #eef0f5}
+.thumb{background:var(--soft);border-radius:11px;overflow:hidden;aspect-ratio:1}
+.product-name{font-size:15px;line-height:1.4}
+.detail{font-size:13px;color:var(--dim);margin-top:4px}
+.line-total{font-size:16px;text-align:right}
+.qty{border:1px solid #d7ddeb;border-radius:9px;background:white;overflow:hidden}
+.qty button,.remove{display:grid;place-items:center;width:32px;height:32px}
+.qty button .icon{width:16px}
+.qty button:not(:disabled):hover,.remove:hover{background:var(--tint)}
+.qty output{text-align:center;min-width:26px;font-weight:650;font-size:14px}
+.remove{width:24px;color:#728097;border-radius:7px}
+.remove .icon{width:17px}
+.promo{background:#fafbfe;padding:13px 21px 14px;border-top:1px solid var(--line)}
+.offer{gap:8px;padding:7px 11px;font-size:13px;font-weight:650;border:1px solid #d0d9e9;border-radius:9px;background:white;text-align:left}
+.offer .icon{width:17px;height:17px}
+.offer[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:#b5ceff}
+.offer:disabled{color:#66748b;border-color:var(--line)}
+.offer-mark{display:grid;place-items:center;flex:none;border:1.5px solid #b2bdcf;background:white;color:transparent;width:17px;height:17px;border-radius:5px}
+.offer-mark .icon{width:13px!important;stroke-width:2.7}
+.offer[aria-pressed=true] .offer-mark{color:white;background:var(--blue);border-color:var(--blue)}
+.ship-text{font-size:13px;color:var(--dim);text-align:right}
+.hint{display:flex;align-items:flex-start;gap:6px;color:var(--alert);font-size:13px;margin-top:9px}
+.hint .icon{width:16px;height:16px;margin-top:2px}
+.hint.neutral{color:var(--dim)}.free{color:var(--green)}.hint.good{color:var(--green)}
+.subtotal{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px 10px;color:var(--dim);font-size:13px;align-items:center}
+.subtotal strong{margin-left:auto;font-size:16px;color:var(--ink)}
+.minus{color:var(--blue)}
+.empty{text-align:center;padding:65px 22px}
+.empty .icon{width:52px;height:52px;color:#a2b0c8;margin-bottom:12px}
+.empty p{color:var(--dim);margin:8px 0 15px}
+.empty a{font-weight:700;color:var(--blue)}
+aside{position:sticky;top:15px}
+.bill{padding:23px}
+.bill-title{margin-bottom:17px}
+.bill-title span{color:var(--dim);font-size:14px}
+dl{display:grid;gap:11px}
+dl .pair{font-size:15px}
+dt{color:var(--dim)}
+dd{font-weight:620}
+.grand{border-top:1px solid var(--line);padding-top:15px;margin-top:17px;font-size:16px;font-weight:720;flex-wrap:wrap}
+.grand strong{font-size:27px;color:var(--blue);letter-spacing:-.045em}
+.tip{background:var(--tint);padding:15px 16px;margin:18px 0 13px;border-radius:12px}
+.tip .flex{color:#1349b6;font-size:15px;gap:7px;font-weight:720}
+.tip p{font-size:14px;margin-top:5px;color:#394d73}
+.tip.good{background:#edf8f4}
+.tip.good .flex{color:var(--green)}
+.main-button,.secondary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:49px;width:100%;padding:10px 11px;border-radius:11px;font-size:16px;font-weight:740}
+.main-button{background:var(--blue);color:white}
+.main-button:not(:disabled):hover{background:#0a46be;color:white}
+.secondary{color:var(--blue);background:white;border:1px solid #b0c8fb}
+.secondary:not(:disabled):hover{background:var(--tint)}
+.note{font-size:13px;text-align:center;color:var(--dim);margin-top:11px}
+.fine{font-size:13px;color:var(--dim);margin-top:15px;padding:0 4px}
+.fine summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}
+.fine p{margin:9px 0}
+#products{scroll-margin-top:20px;padding:35px 0 31px}
+#products .pair{margin-bottom:14px}
+#products .pair p{font-size:13px;color:var(--dim)}
+#shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px}
+.card{display:flex;flex-direction:column;gap:10px}
+.card .thumb{position:relative;border:1px solid #10234508;border-radius:14px}
+.card .detail{margin-top:0;font-size:12px;color:var(--dim)}
+.card h3{font-size:15px;font-weight:620;margin:4px 0;line-height:1.4}
+.card strong{font-size:17px;letter-spacing:-.035em}
+.card button{display:flex;gap:5px;align-items:center;justify-content:center;border:1px solid #c9d5ee;padding:7px 8px;min-height:38px;background:white;font-size:14px;border-radius:9px;color:#1746a3;font-weight:620;margin-top:auto}
+.card button:disabled{color:var(--dim);background:var(--soft)}
+.card button:not(:disabled):hover{background:var(--tint)}
+.card .icon{width:16px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:20px 0 35px}
+footer b{color:var(--ink)}
+.mobile{display:none}
+#snack{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:12px;box-shadow:0 4px 25px #1323442b;max-width:90%;background:#15243e;color:white;font-size:14px;z-index:5;white-space:nowrap}
+@media (max-width:1060px){
+  .shell{width:95%}.layout{gap:15px}.bill{padding:19px}
+  .item{gap:10px;grid-template-columns:65px minmax(0,1fr) auto minmax(82px,auto) 23px}
+  .lines{padding:0 15px}.store-head,.promo{padding-left:15px;padding-right:15px}
+  .qty button{width:28px}
+  #shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .layout{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+  .shell{width:min(690px,94%)}aside{position:static;scroll-margin-top:14px}
+  .top{margin-top:21px}.inputs{gap:8px}
+  .mobile{display:flex;position:fixed;left:0;right:0;bottom:0;background:white;box-shadow:0 -2px 20px #192d5115;z-index:3;padding:11px 4% max(11px,env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line)}
+  .mobile a,.mobile button{background:var(--blue);border-radius:10px;color:white;padding:11px;font-weight:700;text-align:center;flex:1;max-width:220px}
+  .mobile a:focus,.mobile a:hover{color:white}.mobile span{font-size:12px;color:var(--dim);display:block}
+  .mobile b{font-size:18px}.mobile div{min-width:117px}
+  body{padding-bottom:87px}#snack{bottom:90px}
+  .bill{padding:20px}
+  .item{grid-template-columns:74px minmax(0,1fr) auto minmax(92px,auto) 25px}
+  .qty button{width:34px;height:34px}
+}
+@media (max-width:600px){
+  .brand{font-size:21px;gap:5px}.brand svg{width:30px;height:33px}
+  nav{min-height:57px}nav .badge{display:none}nav .flex:last-child{gap:16px}.link{font-size:13px}
+  h1{font-size:25px}.top{align-items:flex-start;flex-direction:column;gap:12px;margin:16px 0}
+  .inputs{width:100%;justify-content:space-between;font-size:13px}
+  .tabs button{min-width:68px;font-size:13px;min-height:34px;padding:2px 7px}
+  .presets{gap:6px}.presets button{padding:5px 9px;font-size:12px;min-height:33px}
+  .item{grid-template-columns:68px minmax(0,1fr) auto 25px;grid-template-areas:"pic name name close" "pic qty total total";gap:5px 12px}
+  .item .thumb{grid-area:pic}.item .product{grid-area:name}.item .qty{grid-area:qty;justify-self:start}
+  .item .remove{grid-area:close;align-self:start}.line-total{grid-area:total;font-size:15px}
+  .qty button{width:30px;height:30px}.product-name{font-size:14px}.item .detail{display:none}
+  .store-head{padding:12px 14px}.store-head h2{font-size:16px}.store-head p{font-size:12px}
+  .promo .pair{flex-wrap:wrap;gap:7px}.offer{font-size:13px}
+  .subtotal{gap:4px 6px;font-size:12px}.subtotal strong{font-size:15px}
+  #shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  #products .pair p{display:none}h2{font-size:19px}.empty{padding:45px 17px}
+}
+@media (max-width:360px){
+ .shell{width:95%}.item{grid-template-columns:53px minmax(77px,1fr) auto 22px;gap:5px 6px}.line-total{font-size:14px}
+ .presets button{font-size:11px;padding:4px 6px}.brand{font-size:19px}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M5 7.5h14l1.5 13H3.5zM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="store" viewBox="0 0 24 24"><path d="M4 11v9h16v-9M8 20v-6h5v6M4 4h16l2 5a3.5 3.5 0 0 1-6.7 1 3.6 3.6 0 0 1-6.6 0A3.5 3.5 0 0 1 2 9Z"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 6v5h5m13 7v-5h-5M3 11a9 9 0 0 1 15-5M21 13a9 9 0 0 1-15 5"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
+ <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 5v2m0 4v2m0 4v2"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M12 5v15"/></symbol>
+</svg>
+<header>
+<nav class="shell" aria-label="모아마켓 메뉴">
+ <div class="flex">
+  <a class="brand" href="#cart">
+   <svg viewBox="0 0 36 39" aria-hidden="true"><path d="M10 13V9a8 8 0 1 1 16 0v4" stroke="#1556dc" fill="none" stroke-width="3.2"/><rect x="1" y="8" width="34" height="30" rx="10" fill="#1556dc"/><path d="M9 28V17l9 8 9-8v11" fill="none" stroke="#fff" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+   모아마켓
+  </a>
+  <span class="badge">가상 쇼핑몰</span>
+ </div>
+ <div class="flex"><a href="#products" class="link">상품 둘러보기</a><button class="link" data-action="reset"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg>처음으로</button></div>
+</nav>
+</header>
+<main class="shell" id="cart">
+ <div class="top">
+  <h1>장바구니 <span id="count"></span></h1>
+  <div class="inputs">무료배송 판단 기준
+  <div class="tabs" role="group" aria-label="무료배송 판단 기준">
+   <button data-action="rule" data-sku="after" aria-pressed="true">쿠폰 적용 후</button>
+   <button data-action="rule" data-sku="before" aria-pressed="false">쿠폰 적용 전</button>
+  </div></div>
+ </div>
+ <p id="warning" role="alert" hidden></p>
+ <p id="loading" role="status">장바구니를 불러오고 있어요.</p>
+ <noscript>주문을 비교하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+ <div id="work" hidden>
+  <div class="layout">
+   <div>
+    <div class="presets" role="group" aria-label="장바구니 예시">
+     <button data-action="preset" data-sku="basic" aria-pressed="true">기본 상품 4종</button>
+     <button data-action="preset" data-sku="single" aria-pressed="false">모아리빙만</button>
+     <button data-action="preset" data-sku="all" aria-pressed="false">판매자 3곳</button>
+     <button data-action="empty">비우기</button>
+    </div>
+    <div id="lines"></div>
+   </div>
+   <aside id="summary" aria-label="결제 금액 비교">
+    <div class="panel bill" id="bill"></div>
+    <details class="fine">
+      <summary>쿠폰과 배송비 계산 기준</summary>
+      <p>쿠폰은 판매자마다 한 장씩 적용돼요. 구매 금액이 사용 기준에 못 미치는 쿠폰은 할인이 없어요.</p>
+      <p>같은 판매자의 상품은 한 번에 보내고, 배송비는 판매자별로 계산해요. 위에서 무료배송 판단 시점을 바꿔 차이를 확인할 수 있어요.</p>
+      <p>상품 가격과 쿠폰, 배송 조건은 이 실습에서 정한 가상 값이에요.</p>
+    </details>
+   </aside>
+  </div>
+  <section id="products" aria-labelledby="shelf-title">
+    <div class="pair"><h2 id="shelf-title">상품 더 담기</h2><p>수량은 상품별로 최대 8개까지 담을 수 있어요.</p></div>
+    <div id="shelf"></div>
+  </section>
+  <div id="mobile" class="mobile"></div>
+ </div>
+</main>
+<footer><div class="shell pair"><span><b>모아마켓</b> · 가격과 배송비를 비교하는 가상 쇼핑몰이에요. 실제 주문과 결제는 발생하지 않아요.</span><a class="link" href="#cart" aria-label="맨 위로"><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+<div role="status" aria-live="polite" class="sr" id="announce"></div>
+<div id="snack" hidden></div>
+<script>
+'use strict';
+const snapshot = /*MARKET_DATA*/null;
+const {offlineData, pictures, options} = snapshot || {};
+
+const $ = id => document.getElementById(id);
+const icon = id => '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const escapeText = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const money = n => n.toLocaleString('ko-KR')+'원';
+const entries = Object.entries;
+let products, sellers, sample, state, result, busy=false, snackTimer;
+
+function snack(message){
+  clearTimeout(snackTimer);
+  $('snack').textContent=message;
+  $('snack').hidden=false;
+  snackTimer=setTimeout(()=>{$('snack').hidden=true},1800);
+}
+function warn(error){
+  $('warning').textContent=error.message || '확인 중 문제가 생겼어요.';
+  $('warning').hidden=false;
+  if (!state){
+    const retry=document.createElement('button');
+    retry.textContent='다시 시도';
+    retry.onclick=start;
+    $('warning').appendChild(retry);
+  }
+}
+
+function calculate(body) {
+  const groups=[];
+  for (const id of Object.keys(offlineData.sellers)) {
+    const items=offlineData.products.filter(p=>p.seller===id);
+    const [a,b]=items.map(p=>body.cart[p.sku]||0);
+    if (!a && !b) continue;
+    const row=options[[id,a,b,Number(body.coupons.includes(id)),Number(body.before)].join('/')];
+    if (!row) throw new Error('수량을 확인해 주세요.');
+    groups.push(row);
+  }
+  const q={groups};
+  for(const key of ['subtotal','discount','shipping','paid']) q[key]=groups.reduce((s,v)=>s+v[key],0);
+  q.best=groups.filter(r=>r.with_coupon<r.without_coupon).map(r=>r.seller);
+  q.best_paid=groups.reduce((s,r)=>s+Math.min(r.with_coupon,r.without_coupon),0);
+  return q;
+}
+function action(type,sku,label,content,style='',disabled=false,pressed=null){
+  return `<button type="button" class="${style}" data-action="${type}" data-sku="${sku}"
+    aria-label="${escapeText(label)}" ${disabled?'disabled':''} ${pressed===null?'':'aria-pressed="'+pressed+'"'}>${content}</button>`;
+}
+function photo(sku){
+  return `<div class="thumb"><img src="${pictures[sku]}" alt="" width="400" height="340"></div>`;
+}
+function line(p,count){
+  return `<div class="item">
+    ${photo(p.sku)}
+    <div class="product"><h3 class="product-name">${escapeText(p.name)}</h3>
+      <div class="detail">개당 ${money(p.price)}</div></div>
+    <div class="qty">
+      ${action('dec',p.sku,p.name+' 수량 줄이기',icon('minus'),'',count<=1)}
+      <output aria-label="${escapeText(p.name)} 수량">${count}</output>
+      ${action('add',p.sku,p.name+' 수량 늘리기',icon('plus'),'',count>=p.stock)}
+    </div>
+    <strong class="line-total">${money(p.price*count)}</strong>
+    ${action('remove',p.sku,p.name+' 삭제',icon('close'),'remove')}
+  </div>`;
+}
+function sellerCard(g){
+  const id=g.seller, s=sellers[id], delta=g.with_coupon-g.without_coupon;
+  const items=products.filter(p=>p.seller===id&&state.cart[p.sku]);
+  const conditions=s.threshold ? money(s.threshold)+' 이상 무료배송' : '항상 무료배송';
+  const select=action('coupon',id,s.name+' 쿠폰 '+s.coupon,
+    `<span class="offer-mark">${icon('check')}</span> ${escapeText(s.coupon)}`,
+    'offer',!g.eligible,g.applied);
+  let hint='';
+  if (!g.eligible){
+    hint=`<p class="hint neutral">${icon('ticket')}<span>상품 합계 ${money(s.min_amount)}부터 쿠폰 사용 가능</span></p>`;
+  }else if (delta>0){
+    hint=`<p class="hint">${icon('info')}<span>쿠폰을 쓰면 배송비가 붙어 <b>${money(delta)} 더 비싸져요.</b> 쿠폰 없이 ${money(g.without_coupon)}</span></p>`;
+  }else if (delta===0){
+    hint=`<p class="hint neutral">${icon('info')}<span>쿠폰을 쓰거나 빼도 같은 금액이에요.</span></p>`;
+  }else if (!g.applied){
+    hint=`<p class="hint good">${icon('ticket')}<span>쿠폰을 쓰면 ${money(-delta)} 절약할 수 있어요.</span></p>`;
+  }
+  return `<section class="panel store" aria-label="${escapeText(s.name)} 배송 묶음">
+    <div class="store-head pair"><h2>${icon('store')}${escapeText(s.name)}</h2><p>${conditions}</p></div>
+    <div class="lines">${items.map(p=>line(p,state.cart[p.sku])).join('')}</div>
+    <div class="promo">
+     <div class="pair">${select}<span class="ship-text">${g.shipping?'배송비 '+money(g.shipping):'<b class="free">무료배송</b>'}</span></div>
+     ${hint}
+     <div class="subtotal">
+       <span>상품 ${money(g.subtotal)}</span>
+       ${g.discount?'<span class="minus">− 할인 '+money(g.discount)+'</span>':''}
+       ${g.shipping?'<span>+ 배송 '+money(g.shipping)+'</span>':''}
+       <strong>${money(g.paid)}</strong>
+     </div>
+    </div>
+  </section>`;
+}
+function catalog(){
+  return products.map(p=>{
+    const count=state.cart[p.sku]||0;
+    const max=count>=p.stock;
+    return `<div class="card">
+      ${photo(p.sku)}
+      <div><p class="detail">${escapeText(sellers[p.seller].name)}</p>
+      <h3>${escapeText(p.name)}</h3><strong>${money(p.price)}</strong></div>
+      ${action('shelf',p.sku,p.name+' 장바구니 담기',icon('bag')+
+          (max?'최대 수량':'담기'+(count?' · '+count+'개 담김':'')),'',max)}
+    </div>`;
+  }).join('');
+}
+function summary(q){
+  const saving=q.paid-q.best_paid, hasItems=q.groups.length>0;
+  const label=saving ? money(saving)+' 더 아낄 수 있어요' : '가장 저렴한 조합이에요';
+  const best=q.best.map(id=>escapeText(sellers[id].name)).join(' · ');
+  const bestInfo=best?'추천 쿠폰　'+best:'쿠폰 없이 결제하는 조건';
+  const bestBlock=hasItems?`<div class="tip ${saving?'':'good'}">
+     <div class="flex">${icon(saving?'ticket':'check')}${label}</div>
+     <p>${bestInfo}</p>
+     <p>최저 결제액 <b>${money(q.best_paid)}</b></p>
+   </div>`:'';
+  const button=saving ? action('best','','추천 쿠폰 적용',icon('ticket')+'추천 쿠폰 적용','main-button') :
+    hasItems && q.groups.some(g=>g.applied) ? action('none','','쿠폰 모두 해제','쿠폰 모두 해제','secondary') :
+    '<a class="secondary" href="#products">상품 둘러보기</a>';
+  return `<div class="pair bill-title"><h2>결제 예상 금액</h2><span>배송 ${q.groups.length}건</span></div>
+   <dl>
+    <div class="pair"><dt>상품 금액</dt><dd>${money(q.subtotal)}</dd></div>
+    <div class="pair"><dt>쿠폰 할인</dt><dd class="minus">${q.discount?'− ':''}${money(q.discount)}</dd></div>
+    <div class="pair"><dt>배송비</dt><dd>${q.shipping?'+ ':''}${money(q.shipping)}</dd></div>
+   </dl>
+   <div class="pair grand"><span>총 결제액</span><strong id="total">${money(q.paid)}</strong></div>
+   ${bestBlock}${button}
+   <div class="note">실제 결제 없이 금액만 비교해요.</div>`;
+}
+function examples(id){
+  if (id==='single') return {A01:1,A02:1};
+  if (id==='all') return {...sample,C01:2,C02:1};
+  return {...sample};
+}
+function render(){
+  const cart=state.cart, count=entries(cart).length;
+  $('count').textContent=count+'종';
+  document.querySelectorAll('[data-action="rule"]').forEach(btn=>{
+    btn.setAttribute('aria-pressed',String((btn.dataset.sku==='before')===state.before));
+  });
+  document.querySelectorAll('[data-action="preset"]').forEach(btn=>{
+    const ex=examples(btn.dataset.sku);
+    const matched=count===entries(ex).length && entries(ex).every(([k,v])=>cart[k]===v);
+    btn.setAttribute('aria-pressed',String(matched));
+  });
+  document.querySelector('[data-action="empty"]').disabled=!count;
+  $('lines').innerHTML=result.groups.length?result.groups.map(sellerCard).join(''):
+    `<div class="panel empty">${icon('bag')}<h2>장바구니가 비었어요.</h2><p>예시를 고르거나 아래 상품을 담아 보세요.</p><a href="#products">상품 보러 가기</a></div>`;
+  $('shelf').innerHTML=catalog();
+  $('bill').innerHTML=summary(result);
+  $('mobile').innerHTML=`<div><span>총 결제액</span><b>${money(result.paid)}</b></div>`+
+    (count?'<a href="#summary">'+(result.paid>result.best_paid?money(result.paid-result.best_paid)+' 아끼는 방법':'결제 내역 보기')+'</a>':'<a href="#products">상품 담기</a>');
+  $('announce').textContent='총 결제액 '+money(result.paid)+', 최저 결제액 '+money(result.best_paid);
+  $('work').hidden=false;
+}
+function update(next,origin,message){
+  const hadFocus=origin&&document.activeElement===origin;
+  busy=true;
+  $('work').setAttribute('aria-busy','true');
+  $('warning').hidden=true;
+  try{
+    const q=calculate(next);
+    state=next;
+    result=q;
+    render();
+    if (hadFocus&&!origin.isConnected){
+      const target=[...document.querySelectorAll('button[data-action]')].find(b=>
+        b.dataset.action===origin.dataset.action&&b.dataset.sku===origin.dataset.sku&&!b.disabled);
+      (target||document.querySelector('[data-action="preset"]')).focus({preventScroll:true});
+    }
+    if (message) snack(message);
+  }catch(error){
+    warn(error);
+    if (state) snack('적용하지 못했어요. 수량을 확인해 주세요.');
+  }finally{
+    busy=false;
+    $('work').setAttribute('aria-busy','false');
+  }
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-action]');
+  if (!button||button.disabled||busy||!state) return;
+  const {action:task,sku}=button.dataset;
+  let {before}=state, cart={...state.cart}, coupons=new Set(state.coupons);
+  let message='';
+  if (task==='rule') before=sku==='before';
+  if (task==='empty'){cart={};coupons.clear()}
+  if (task==='reset'||task==='preset'){
+    cart=examples(sku||'basic');
+    coupons=new Set(sku==='all'?['A','B','C']:sku==='single'?['A']:['A','B']);
+    if (task==='reset') before=false;
+    message=task==='reset'?'처음 조건을 불러왔어요.':'예시 상품과 쿠폰을 불러왔어요.';
+  }
+  if (task==='dec') cart[sku]-=1;
+  if (task==='add'||task==='shelf'){
+    cart[sku]=(cart[sku]||0)+1;
+    if (task==='shelf') message=products.find(p=>p.sku===sku).name+' 담았어요.';
+  }
+  if (task==='remove') delete cart[sku];
+  if (task==='coupon') coupons.has(sku)?coupons.delete(sku):coupons.add(sku);
+  if (task==='best'){coupons=new Set(result.best);message='최저 결제액 '+money(result.best_paid)+' 적용 완료'}
+  if (task==='none') coupons.clear();
+  const activeSellers=new Set(products.filter(p=>cart[p.sku]).map(p=>p.seller));
+  update({cart,coupons:[...coupons].filter(k=>activeSellers.has(k)),before},button,message);
+});
+function start(){
+  if (!snapshot) {
+    $('loading').hidden=true;
+    $('warning').hidden=false;
+    $('warning').textContent='이 파일은 화면 템플릿이에요. 프로젝트 폴더에서 python3 -B shop.py --open 으로 장바구니를 열어 주세요.';
+    return;
+  }
+  $('warning').hidden=true;
+  $('loading').hidden=false;
+  try{
+    const data=offlineData;
+    products=data.products;
+    sellers=data.sellers;
+    sample=data.cart;
+    update({cart:{...sample},coupons:['A','B'],before:false});
+  }catch(error){
+    warn(error);
+  }finally{
+    $('loading').hidden=true;
+  }
+}
+start();
+</script>
+</body>
+</html>

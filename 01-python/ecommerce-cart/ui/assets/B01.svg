@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="340" viewBox="0 0 400 340" role="img" aria-label="대용량 블루 샴푸">
+<title>대용량 블루 샴푸</title>
+<defs>
+<linearGradient id="bg" x2="80%" y2="100%"><stop offset="0.000" stop-color="#f3f8fa"/><stop offset="1.000" stop-color="#e2ecf5"/></linearGradient>
+<radialGradient id="shadow"><stop offset="0.000" stop-color="#202734" stop-opacity="0.28"/><stop offset="0.333" stop-color="#283346" stop-opacity="0.18"/><stop offset="0.667" stop-color="#38445c" stop-opacity="0.06"/><stop offset="1.000" stop-color="#22334a" stop-opacity="0"/></radialGradient>
+<linearGradient id="cap" x2="100%" y2="0%"><stop offset="0.000" stop-color="#132235"/><stop offset="0.167" stop-color="#334459"/><stop offset="0.333" stop-color="#6b8092"/><stop offset="0.500" stop-color="#33485d"/><stop offset="0.667" stop-color="#1d3043"/><stop offset="0.833" stop-color="#122436"/><stop offset="1.000" stop-color="#1b2d3d"/></linearGradient>
+<linearGradient id="top" x2="0%" y2="100%"><stop offset="0.000" stop-color="#546c7e"/><stop offset="0.500" stop-color="#22394d"/><stop offset="1.000" stop-color="#0f1e32"/></linearGradient>
+<linearGradient id="body" x2="100%" y2="0%"><stop offset="0.000" stop-color="#28506e"/><stop offset="0.111" stop-color="#527c99"/><stop offset="0.222" stop-color="#7ea1b8"/><stop offset="0.333" stop-color="#7799b4"/><stop offset="0.444" stop-color="#7496b1"/><stop offset="0.556" stop-color="#688ca8"/><stop offset="0.667" stop-color="#537897"/><stop offset="0.778" stop-color="#3d6688"/><stop offset="0.889" stop-color="#2d516f"/><stop offset="1.000" stop-color="#2e536d"/></linearGradient>
+<linearGradient id="reflect" x2="0%" y2="100%"><stop offset="0.000" stop-color="#ffffff" stop-opacity="0.42"/><stop offset="0.200" stop-color="#c1e3fa" stop-opacity="0.04"/><stop offset="0.400" stop-color="#144c77" stop-opacity="0"/><stop offset="0.600" stop-color="#162a45" stop-opacity="0.16"/><stop offset="0.800" stop-color="#142e4e" stop-opacity="0"/><stop offset="1.000" stop-color="#001630" stop-opacity="0.21"/></linearGradient>
+<linearGradient id="gloss" x2="100%" y2="0%"><stop offset="0.000" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.500" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="1.000" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<linearGradient id="print" x2="100%" y2="0%"><stop offset="0.000" stop-color="#c4d4da"/><stop offset="0.333" stop-color="#e1e9e9"/><stop offset="0.667" stop-color="#d5e1e6"/><stop offset="1.000" stop-color="#b3c4cd"/></linearGradient>
+</defs>
+<rect width="400" height="340" fill="url(#bg)"/>
+
+<ellipse cx="222" cy="290" rx="110" ry="17" fill="url(#shadow)" opacity="0.65"/>
+<ellipse cx="217" cy="288" rx="79" ry="10" fill="url(#shadow)" opacity="0.9"/>
+<g transform="translate(198 20) scale(.93) rotate(-8 0 169)">
+<rect x="-20" y="68" width="40" height="26" rx="4" fill="url(#body)"/>
+<path id="bottle" d="M-19 78H19C20 89 61 84 63 118L63 270C63 287 52 290 0 290S-63 287-63 270V118C-61 84-20 89-19 78Z" fill="url(#body)"/>
+<path d="M-19 78H19C20 89 61 84 63 118L63 270C63 287 52 290 0 290S-63 287-63 270V118C-61 84-20 89-19 78Z" fill="url(#reflect)"/>
+<rect x="-59" y="103" width="19" height="175" rx="9" fill="url(#gloss)" opacity=".85"/>
+<path d="M-55 112q3-15 33-22" stroke="white" stroke-width="4" opacity=".24" stroke-linecap="round" fill="none"/>
+<path d="M58 108q4 9 3 41v110" stroke="#a1d3e5" opacity=".26" stroke-width="2" fill="none"/>
+<path d="M-55 281q57 10 110 0" stroke="#e3f2ff" stroke-opacity=".22" fill="none"/>
+<g transform="translate(0 46) scale(1)">
+<rect x="-10" y="-21" width="20" height="36" rx="3" fill="url(#cap)"/>
+<path d="M-13-18l-3-9c-1-5 2-8 8-8H8l66 5q6 1 7 6l-1 5-71-3-1 7z" fill="url(#top)"/>
+<path d="M-12-32q4-2 10-2h10l62 5" fill="none" stroke="white" stroke-opacity=".3" stroke-width="1.5"/>
+<rect x="-10" y="-22" width="19" height="2" fill="#030711" opacity=".18"/>
+<rect x="-20" y="-2" width="40" height="9" rx="2" fill="url(#cap)"/>
+<rect x="-25" y="4" width="50" height="28" rx="4" fill="url(#cap)"/>
+<path d="M-21 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M-18.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M-16 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M-13.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M-11 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M-8.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M-6 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M-3.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M-1 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M1.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M4 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M6.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M9 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M11.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M14 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M16.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M19 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/><path d="M21.5 8v19" stroke="#000" stroke-opacity=".08" stroke-width=".7"/>
+<path d="M-24 7h48" stroke="#fff" stroke-opacity=".16"/>
+<path d="M-24 29h48" stroke="#050a12" stroke-opacity=".4"/>
+</g>
+<path d="M-45 130Q0 133 45 130V238Q0 241-45 238Z" fill="url(#print)"/>
+<g fill="#203d52" text-anchor="middle" font-family="Arial, sans-serif">
+<text y="150" font-size="7" letter-spacing="2">DAILY</text>
+<text y="170" font-size="13" font-weight="bold">SHAMPOO</text>
+<g stroke="#4e738d" stroke-width="1.6" fill="none">
+<path d="M-28 186q10-6 27 0t29 0"/><path d="M-28 190q10-6 27 0t29 0"/><path d="M-28 194q10-6 27 0t29 0"/><path d="M-28 198q10-6 27 0t29 0"/>
+</g>
+<text y="218" font-size="6" letter-spacing="1">MOISTURE</text>
+<text y="229" font-size="6.5">1,000 mL</text>
+</g>
+</g>
+</svg>

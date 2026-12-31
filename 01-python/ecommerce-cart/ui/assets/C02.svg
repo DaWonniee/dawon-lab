@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="340" viewBox="0 0 400 340" role="img" aria-label="화이트 그레이 차콜 스포츠 양말 세 켤레">
+<title>화이트 그레이 차콜 스포츠 양말 세 켤레</title>
+<defs>
+<linearGradient id="bg" x2="80%" y2="100%"><stop offset="0.000" stop-color="#f4f4f4"/><stop offset="1.000" stop-color="#e7ebef"/></linearGradient>
+<radialGradient id="shadow"><stop offset="0.000" stop-color="#202734" stop-opacity="0.28"/><stop offset="0.333" stop-color="#283346" stop-opacity="0.18"/><stop offset="0.667" stop-color="#38445c" stop-opacity="0.06"/><stop offset="1.000" stop-color="#22334a" stop-opacity="0"/></radialGradient>
+<linearGradient id="sock0" x2="100%" y2="0%"><stop offset="0.000" stop-color="#151924"/><stop offset="0.250" stop-color="#353b47"/><stop offset="0.500" stop-color="#444b56"/><stop offset="0.750" stop-color="#282e3a"/><stop offset="1.000" stop-color="#141d27"/></linearGradient>
+<linearGradient id="sock1" x2="100%" y2="0%"><stop offset="0.000" stop-color="#7b8595"/><stop offset="0.250" stop-color="#a4adba"/><stop offset="0.500" stop-color="#bdc6ca"/><stop offset="0.750" stop-color="#a6acb2"/><stop offset="1.000" stop-color="#7e858f"/></linearGradient>
+<linearGradient id="sock2" x2="100%" y2="0%"><stop offset="0.000" stop-color="#d3d4d7"/><stop offset="0.250" stop-color="#ffffff"/><stop offset="0.500" stop-color="#fafbf9"/><stop offset="0.750" stop-color="#f3f4f4"/><stop offset="1.000" stop-color="#d9dce1"/></linearGradient>
+<path id="shape" d="M-34 0Q0-6 34 0L37 119C47 140 36 164 12 173L-59 221C-92 246-126 203-96 179L-41 136Q-32 130-33 114Z"/>
+<pattern id="ribs" width="5" height="7" patternUnits="userSpaceOnUse"><path d="M2 0v7" stroke="#111a27" stroke-width="1" opacity=".18"/><path d="M3 0v7" stroke="#fff" stroke-width=".8" opacity=".28"/></pattern>
+<pattern id="mesh" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 0l2 2 2-2M0 2l2 2 2-2" stroke="white" stroke-opacity=".16" stroke-width=".6" fill="none"/></pattern>
+</defs>
+<rect width="400" height="340" fill="url(#bg)"/>
+
+<ellipse cx="192" cy="278" rx="147" ry="21" fill="url(#shadow)" opacity="0.55"/>
+
+<g transform="translate(276 44) rotate(-6)">
+<use xlink:href="#shape" transform="translate(9 5)" fill="#171b23"/>
+<use xlink:href="#shape" fill="url(#sock0)" stroke="#384156" stroke-opacity=".24" stroke-width="1"/>
+<use xlink:href="#shape" fill="url(#mesh)"/>
+<path d="M-34 0Q0-6 34 0L36 97Q0 104-33 98Z" fill="url(#ribs)"/>
+<path d="M-33 0Q0 4 33 0" fill="none" stroke="#171b23" stroke-width="4"/>
+<path d="M-34 22Q0 27 34 22M-34 35Q0 40 34 35" stroke="#e0e5ed" stroke-width="8" fill="none"/>
+<path d="M33 117Q12 119 5 135Q-4 157 17 170Q44 158 36 123Z" fill="#171b23" opacity=".7"/>
+<path d="M-97 180Q-79 178-70 192Q-61 204-62 222C-94 242-125 204-97 180Z" fill="#171b23" opacity=".68"/>
+<path d="M-94 180Q-76 181-69 196T-64 221M34 119Q-9 128 15 168" stroke="#0d1c26" opacity=".19" stroke-width="2" stroke-dasharray="2 2" fill="none"/>
+<path d="M-63 159l41 38M-57 154l42 38M-51 149l42 38" stroke="#515871" opacity=".15" fill="none" stroke-width="3"/>
+</g>
+
+<g transform="translate(209 53) rotate(-6)">
+<use xlink:href="#shape" transform="translate(9 5)" fill="#7c8490"/>
+<use xlink:href="#shape" fill="url(#sock1)" stroke="#384156" stroke-opacity=".24" stroke-width="1"/>
+<use xlink:href="#shape" fill="url(#mesh)"/>
+<path d="M-34 0Q0-6 34 0L36 97Q0 104-33 98Z" fill="url(#ribs)"/>
+<path d="M-33 0Q0 4 33 0" fill="none" stroke="#7c8490" stroke-width="4"/>
+<path d="M-34 22Q0 27 34 22M-34 35Q0 40 34 35" stroke="#323e53" stroke-width="8" fill="none"/>
+<path d="M33 117Q12 119 5 135Q-4 157 17 170Q44 158 36 123Z" fill="#7c8490" opacity=".7"/>
+<path d="M-97 180Q-79 178-70 192Q-61 204-62 222C-94 242-125 204-97 180Z" fill="#7c8490" opacity=".68"/>
+<path d="M-94 180Q-76 181-69 196T-64 221M34 119Q-9 128 15 168" stroke="#0d1c26" opacity=".19" stroke-width="2" stroke-dasharray="2 2" fill="none"/>
+<path d="M-63 159l41 38M-57 154l42 38M-51 149l42 38" stroke="#515871" opacity=".15" fill="none" stroke-width="3"/>
+</g>
+
+<g transform="translate(141 62) rotate(-6)">
+<use xlink:href="#shape" transform="translate(9 5)" fill="#c4cbd4"/>
+<use xlink:href="#shape" fill="url(#sock2)" stroke="#384156" stroke-opacity=".24" stroke-width="1"/>
+<use xlink:href="#shape" fill="url(#mesh)"/>
+<path d="M-34 0Q0-6 34 0L36 97Q0 104-33 98Z" fill="url(#ribs)"/>
+<path d="M-33 0Q0 4 33 0" fill="none" stroke="#c4cbd4" stroke-width="4"/>
+<path d="M-34 22Q0 27 34 22M-34 35Q0 40 34 35" stroke="#334862" stroke-width="8" fill="none"/>
+<path d="M33 117Q12 119 5 135Q-4 157 17 170Q44 158 36 123Z" fill="#c4cbd4" opacity=".7"/>
+<path d="M-97 180Q-79 178-70 192Q-61 204-62 222C-94 242-125 204-97 180Z" fill="#c4cbd4" opacity=".68"/>
+<path d="M-94 180Q-76 181-69 196T-64 221M34 119Q-9 128 15 168" stroke="#0d1c26" opacity=".19" stroke-width="2" stroke-dasharray="2 2" fill="none"/>
+<path d="M-63 159l41 38M-57 154l42 38M-51 149l42 38" stroke="#515871" opacity=".15" fill="none" stroke-width="3"/>
+</g>
+
+</svg>

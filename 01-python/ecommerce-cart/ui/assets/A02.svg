@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="340" viewBox="0 0 400 340" role="img" aria-label="아이보리 서랍 정리 칸막이 네 개">
+<title>아이보리 서랍 정리 칸막이 네 개</title>
+<defs>
+<linearGradient id="bg" x2="80%" y2="100%"><stop offset="0.000" stop-color="#f9f7f3"/><stop offset="1.000" stop-color="#eee9df"/></linearGradient>
+<radialGradient id="shadow"><stop offset="0.000" stop-color="#202734" stop-opacity="0.28"/><stop offset="0.333" stop-color="#283346" stop-opacity="0.18"/><stop offset="0.667" stop-color="#38445c" stop-opacity="0.06"/><stop offset="1.000" stop-color="#22334a" stop-opacity="0"/></radialGradient>
+<linearGradient id="inner" x2="60%" y2="100%"><stop offset="0.000" stop-color="#a08e78"/><stop offset="0.500" stop-color="#c3b399"/><stop offset="1.000" stop-color="#c4b59c"/></linearGradient>
+<linearGradient id="floor" x2="100%" y2="0%"><stop offset="0.000" stop-color="#d6c6aa"/><stop offset="0.500" stop-color="#ede5d2"/><stop offset="1.000" stop-color="#d8ccb4"/></linearGradient>
+<linearGradient id="face" x2="10%" y2="100%"><stop offset="0.000" stop-color="#faf7e9"/><stop offset="0.500" stop-color="#ebe3cf"/><stop offset="1.000" stop-color="#e5d9c2"/></linearGradient>
+<linearGradient id="side" x2="50%" y2="100%"><stop offset="0.000" stop-color="#cabc9f"/><stop offset="0.500" stop-color="#b7a88c"/><stop offset="1.000" stop-color="#988668"/></linearGradient>
+<g id="tray">
+<path d="M0 90L165 3L219 17L58 112Z" fill="#ae9e85"/>
+<path d="M5 90L165 4L164 31L37 101Z" fill="url(#inner)"/>
+<path d="M165 4L215 18L189 45L163 36Z" fill="#91836e"/>
+<path d="M17 98L167 27L202 37L58 112Z" fill="url(#floor)"/>
+<path d="M1 91L57 109L57 150L12 135Q6 133 6 127Z" fill="url(#face)"/>
+<path d="M57 109L220 17L217 52Q216 58 212 60L60 150L57 150Z" fill="url(#side)"/>
+<path fill-rule="evenodd" fill="#fffef7" d="M2 88L162 1Q165-1 170 1L219 14Q225 16 220 20L61 111Q58 113 54 112L2 95Q-3 92 2 88ZM10 91L57 106L212 18L166 6Z"/>
+<path d="M4 94L54 111Q58 112 61 110L218 20M57 112v36" fill="none" stroke="#fffef5" stroke-width="1.7"/>
+<path d="M15 114L45 124" stroke="#c0ac8a" stroke-width="6" stroke-linecap="round"/>
+<path d="M15 115L45 125" stroke="#fffdf3" stroke-width="4" stroke-linecap="round"/>
+</g>
+</defs>
+<rect width="400" height="340" fill="url(#bg)"/>
+
+<ellipse cx="201" cy="226" rx="181" ry="60" fill="url(#shadow)" opacity="0.52"/>
+<g transform="translate(51 43) scale(.805 .96)">
+<g transform="translate(0 0)">
+<ellipse cx="107" cy="110" rx="121" ry="34" fill="url(#shadow)" opacity="0.53"/>
+<use xlink:href="#tray"/>
+</g><g transform="translate(53 23)">
+<ellipse cx="107" cy="110" rx="121" ry="34" fill="url(#shadow)" opacity="0.53"/>
+<use xlink:href="#tray"/>
+</g><g transform="translate(106 46)">
+<ellipse cx="107" cy="110" rx="121" ry="34" fill="url(#shadow)" opacity="0.53"/>
+<use xlink:href="#tray"/>
+</g><g transform="translate(159 69)">
+<ellipse cx="107" cy="110" rx="121" ry="34" fill="url(#shadow)" opacity="0.53"/>
+<use xlink:href="#tray"/>
+</g>
+</g>
+</svg>
